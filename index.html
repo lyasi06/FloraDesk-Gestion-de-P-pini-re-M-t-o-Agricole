@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,6 +15,8 @@
             <div>
                 <h1 class="text-2xl md:text-3xl font-bold">FloraDesk</h1>
                 <p class="text-green-100">Gestion Pépinière & Météo Agricole</p>
+                </div>
+            </div>
             </header>
             <main class="max-w-6xl mx-auto p-4 space-y-8">
                 <section id="kpis">
@@ -22,7 +24,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
                         <div class="bg-white rounded-lg shadow p-4">
-                            <p class="text-sm text-gray-500">Nomber de références</p>
+                            <p class="text-sm text-gray-500">Nombre de références</p>
                             <p id="kpi-references" class="text-3xl font-bold text-green-700">0</p>
                         </div>
                         <div class="bg-white rounded-lg shadow p-4">
@@ -39,14 +41,14 @@
                     <h2 id="meteo-title" class="text-xl font-semibold mb-4">Météo de la pépinière</h2>
                     <div class="flex flex-col md:flex-row gap-3">
                         <div class="flex flex-col">
-                            <label for="city-select" class="text-sm mb-1">Choisir un ville</label>
+                            <label for="city-select" class="text-sm mb-1">Choisir une ville</label>
                             <select id="city-select" class="border rounded p-2">
                                 <option value="Safi">Safi</option>
                                 <option value="Rabat">Rabat</option>
                                 <option value="Casablanca">Casablanca</option>
                                 <option value="Agadir">Agadir</option>
-                                <option value="Marakech">Marakech</option>
-                                <option value="Nador">Meknès</option>
+                                <option value="Marrakech">Marrakech</option>
+                                <option value="Meknès">Meknès</option>
                                 <option value="Nador">Nador</option>
                                 <option value="Youssoufia">Youssoufia</option>
                             </select>
@@ -65,12 +67,12 @@
                         <p>Température : <span id="weather-temp" class="font-bold"></span></p>
                         <p> Vent: <span id="weather-wind" class="font-bold"></span></p>
                         <p>Précipitations : <span id="weather-rain" class="font-bold"></span></p>
-                        <p id="weather-advice" class="sm-col-span-3 bg-green-100 text-green-800 rounded p-2"></p>
+                        <p id="weather-advice" class="sm:col-span-3 bg-green-100 text-green-800 rounded p-2"></p>
                     </div>
                 </section>
                 <section id="outils" class="bg-white rounded-lg shadow p-4">
                     <h2 id="outils-title" class="text-xl font-semibold mb-4">Recherche, filtre et tri</h2>
-                    <div class="gird grid-cols-1 md:grid-cols-3 gap-3">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div class="flex flex-col">
                             <label for="search-input" class="text-sm mb-1">Rechercher</label>
                             <input type="search" id="search-input" placeholder="Ex: menthe" class="border rounded p-2">
@@ -94,8 +96,8 @@
                                 <option value="name-desc">Nom (Z-A)</option>
                                 <option value="price-asc">Prix croissant</option>
                                 <option value="price-desc">Prix décroissant</option>
-                                <option value="quantity-acs">Quantité croissante</option>
-                                <option value="quantity-decs">Quantité décroissante</option>
+                                <option value="quantity-asc">Quantité croissante</option>
+                                <option value="quantity-desc">Quantité décroissante</option>
                             </select>
                         </div>
                     </div>
@@ -110,7 +112,7 @@
                 <section id="formulaire" class="bg-white rounded shadow p-4">
                     <h2 id="formulaire-title" class="text-xl font-semibold mb-4">Ajouter une plante</h2>
                     
-                    <form id="plant-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <form id="plant-form" novalidate class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="flex flex-col">
                             <label for="plant-name" class="text-sm mb-1">Nom</label>
                             <input type="text" id="plant-name" class="border rounded p-2">
@@ -137,6 +139,7 @@
                                     <option value="Plein soleil">Plein soleil</option>
                                     <option value="Lumière indirecte">Lumière indirecte</option>
                                     <option value="Ombre">Ombre</option>
+                                    <option value="Mi-ombre">Mi-ombre</option>
                                 </select>
                                 <span id="error-exposition" class="text-red-600 text-sm"></span>
                             </div>
@@ -156,8 +159,8 @@
                                 <span id="error-image" class="text-red-600 text-sm"></span>
                             </div>
                             <div class="md:col-span-2 flex gap-2">
-                                <button type="submit" id="submit-btn" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 focus:outline-none focus:ring-green-400">Ajouter</button>
-                                <button type="reset" id="cancel-btn" class="bg-gray-200 px-4 p-y2 rounded hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400">Annuler</button>
+                                <button type="submit" id="submit-btn" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-400">Ajouter</button>
+                                <button type="reset" id="cancel-btn" class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400">Annuler</button>
                             </div>
                     </form>
                 </section>
