@@ -55,6 +55,17 @@
                             <label for="city-input" class="text-sm mb-1">Chercher une ville</label>
                             <input type="text" id="city-input" placeholder="Ex: Casablanca" class="border rounded p-2">
                         </div>
+                        <button id="city-btn" type="button" class="bg-green-700 text-white px-4 py-2 rounded md:self-end hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-400">Voir la météo</button>
+                    </div>
+
+                    <p id="weather-loader" role="status" class="hidden mt-4 text-gray-500">Chargement de la météo...</p>
+                    <p id="weather-error" role="alert" class="hidden mt-4 text-red-600"></p>
+
+                    <div id="weather-result" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <p>Température : <span id="weather-temp" class="font-bold"></span></p>
+                        <p> Vent: <span id="weather-wind" class="font-bold"></span></p>
+                        <p>Précipitations : <span id="weather-rain" class="font-bold"></span></p>
+                        <p id="weather-advice" class="sm-col-span-3 bg-green-100 text-green-800 rounded p-2"></p>
                     </div>
                 </section>
                 <section id="outils">
