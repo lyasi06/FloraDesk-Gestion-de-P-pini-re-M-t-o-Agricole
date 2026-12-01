@@ -4,6 +4,7 @@ export function displayPlants(list){
     const grid = document.querySelector("#plante-grid");
     const emptyState = document.querySelector("#empty-state");
 
+    grid.innerHTML = "";
     if(list.length === 0){
         emptyState.classList.remove("hidden");
         return;

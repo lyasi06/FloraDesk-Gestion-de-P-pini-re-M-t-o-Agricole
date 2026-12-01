@@ -70,3 +70,11 @@ export function validateForm(){
 export function addPlants(plant){
     plants.push(plant);
 }
+
+export function deletePlant(id){
+    const index = plants.findIndex(plant => plant.id == id);
+
+    if(index !== -1){
+        plants.splice(index, 1);
+    }
+}

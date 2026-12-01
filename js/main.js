@@ -1,6 +1,6 @@
 import {plants, loadPlants} from "./data.js";
 import {displayKPIs, displayPlants } from "./render.js";
-import {validateForm, addPlants} from "./crud.js";
+import {validateForm, addPlants, deletePlant} from "./crud.js";
 
 async function init() {
     await loadPlants();
@@ -20,6 +20,24 @@ form.addEventListener("submit", function(event){
         displayPlants(plants);
         displayKPIs(plants);
         form.reset();
+    }
+})
+
+const grid = document.querySelector("#plante-grid");
+
+grid.addEventListener("click", function(event){
+    console.log(event.target)
+    if(event.target.classList.contains("delete-btn")){
+        const plantId = event.target.getAttribute("data-id");
+        console.log(plantId);
+
+        const confirmation = confirm("are you sur you want to delete this plants?");
+
+        if(confirmation){
+            deletePlant(plantId);
+            displayPlants(plants);
+            displayKPIs(plants);
+        }
     }
 })
 init();
