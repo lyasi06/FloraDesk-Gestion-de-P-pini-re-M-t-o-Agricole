@@ -59,7 +59,7 @@ const searchInput = document.querySelector("#search-input");
 const categoryFilter = document.querySelector("#category-filter");
 const sortSelect = document.querySelector("#sort-select");
 
-function filterDisplay(){
+export function filterDisplay(){
     const searchTerm = searchInput.value.trim().toLowerCase();
     const selectCategory = categoryFilter.value;
     const sortValue = sortSelect.value;
@@ -90,8 +90,19 @@ function filterDisplay(){
             return b.quantity - a.quantity;
         }
     })
-    displayPlants(filtred);
+
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    const paginationResult = filtred.slice(startIndex, startIndex + itemsPerPage);
+    displayPlants(paginationResult);
     displayKPIs(filtred);
+
+    displayPagination(filtred.length, itemsPerPage, currentPage, (newPage)=>{
+        currentPage = newPage;
+        filterDisplay();
+    })
+}
+export function resetCurrentPage(){
+    currentPage = 1;
 }
 
 if(searchInput){
@@ -102,4 +113,38 @@ if(categoryFilter){
 }
 if(sortSelect){
     sortSelect.addEventListener("change", filterDisplay);
+}
+
+
+//pagination
+export let currentPage = 1;
+export const itemsPerPage = 12;
+
+export function displayPagination(totalItems, itemsPerPage, currentPage, onPageChange){
+    const container = document.querySelector("#pagination-controls");
+    if(!container)
+        return;
+    container.innerHTML = "";
+    const totalePage = Math.ceil(totalItems / itemsPerPage);
+
+    if(totalePage <= 1)
+        return;
+
+    for(let i = 1; i <= totalePage; i++){
+        const btn = document.createElement("button");
+        btn.textContent = i;
+        btn.type = "button";
+
+        if(i === currentPage){
+            btn.className = "px-3 py-1 rounded bg-green-700 text-white font-semibold shadow";
+        }
+        else{
+            btn.className = "px-3 py-1 rounded bg-white text-gray-700 border hover:bg-green-50"
+    }
+
+    btn.addEventListener("click", () =>{
+        onPageChange(i);
+    })
+    container.appendChild(btn);
+}
 }

@@ -1,12 +1,13 @@
 import {plants, loadPlants} from "./data.js";
-import {displayKPIs, displayPlants } from "./render.js";
+import {filterDisplay} from "./render.js";
 import {validateForm, addPlants, deletePlant, prepareEdit, updatePlant, editingPlantId, resetForm} from "./crud.js";
 
 async function init() {
     await loadPlants();
     console.log(plants.length);
-    displayPlants(plants);
-    displayKPIs(plants);
+    // displayPlants(plants);
+    // displayKPIs(plants);
+    filterDisplay();
 }
 const form = document.querySelector("#plant-form");
 
@@ -26,8 +27,9 @@ form.addEventListener("submit", function(event){
         else{
             addPlants(newPlant);
         }
-        displayKPIs(plants);
-        displayPlants(plants);
+        // displayKPIs(plants);
+        // displayPlants(plants);
+        filterDisplay();
         form.reset();
     }
     
@@ -53,8 +55,10 @@ grid.addEventListener("click", function(event){
 
         if(confirmation){
             deletePlant(plantId);
-            displayPlants(plants);
-            displayKPIs(plants);
+            // displayPlants(plants);
+            // displayKPIs(plants);
+            filterDisplay();
+            
         }
     }
 
