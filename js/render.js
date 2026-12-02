@@ -57,16 +57,38 @@ export function displayKPIs(list){
 
 const searchInput = document.querySelector("#search-input");
 const categoryFilter = document.querySelector("#category-filter");
+const sortSelect = document.querySelector("#sort-select");
 
 function filterDisplay(){
     const searchTerm = searchInput.value.trim().toLowerCase();
     const selectCategory = categoryFilter.value;
+    const sortValue = sortSelect.value;
 
     const filtred = plants.filter(plant => {
         const matcheSearch = plant.name.toLowerCase().includes(searchTerm) || plant.scientificName.toLowerCase().includes(searchTerm);
         const matcheCategory = selectCategory === "all" || plant.category === selectCategory;
 
         return matcheCategory && matcheSearch;
+    })
+    filtred.sort((a, b)=>{
+        if(sortValue === "name-asc"){
+            return a.name.localeCompare(b.name);
+        }
+        else if(sortValue === "name-desc"){
+            return b.name.localeCompare(a.name);
+        }
+        else if(sortValue === "price-asc"){
+            return a.price - b.price;
+        }
+        else if(sortValue === "price-desc"){
+            return b.price - a.price;
+        }
+        else if(sortValue === "quantity-asc"){
+            return a.quantity - b.quantity;
+        }
+        else if(sortValue === "quantity-desc"){
+            return b.quantity - a.quantity;
+        }
     })
     displayPlants(filtred);
     displayKPIs(filtred);
@@ -77,4 +99,7 @@ if(searchInput){
 }
 if(categoryFilter){
     categoryFilter.addEventListener("change", filterDisplay);
+}
+if(sortSelect){
+    sortSelect.addEventListener("change", filterDisplay);
 }
