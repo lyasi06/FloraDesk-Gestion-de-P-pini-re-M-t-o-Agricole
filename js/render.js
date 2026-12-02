@@ -52,3 +52,29 @@ export function displayKPIs(list){
     document.querySelector("#kpi-quantity").textContent = totaleQuantity;
     document.querySelector("#kpi-value").textContent = totaleValue.toFixed(2) + "DH"
 }
+
+//recherch-filtr-sort
+
+const searchInput = document.querySelector("#search-input");
+const categoryFilter = document.querySelector("#category-filter");
+
+function filterDisplay(){
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    const selectCategory = categoryFilter.value;
+
+    const filtred = plants.filter(plant => {
+        const matcheSearch = plant.name.toLowerCase().includes(searchTerm) || plant.scientificName.toLowerCase().includes(searchTerm);
+        const matcheCategory = selectCategory === "all" || plant.category === selectCategory;
+
+        return matcheCategory && matcheSearch;
+    })
+    displayPlants(filtred);
+    displayKPIs(filtred);
+}
+
+if(searchInput){
+    searchInput.addEventListener("input", filterDisplay);
+}
+if(categoryFilter){
+    categoryFilter.addEventListener("change", filterDisplay);
+}
