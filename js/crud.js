@@ -118,3 +118,10 @@ export function updatePlant(updateData){
     document.querySelector("#formulaire-title").textContent = "Ajouter une plante";
     document.querySelector("#submit-btn").textContent = "Ajouter";
 }
+
+export function resetForm(){
+    editingPlantId = null;
+    document.querySelector("#formulaire-title").textContent = "Ajouter une plante";
+    document.querySelector("#submit-btn").textContent = "Ajouter";
+    clearErrors();
+}

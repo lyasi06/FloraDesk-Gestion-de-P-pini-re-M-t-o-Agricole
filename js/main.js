@@ -1,6 +1,6 @@
 import {plants, loadPlants} from "./data.js";
 import {displayKPIs, displayPlants } from "./render.js";
-import {validateForm, addPlants, deletePlant, prepareEdit, updatePlant, editingPlantId} from "./crud.js";
+import {validateForm, addPlants, deletePlant, prepareEdit, updatePlant, editingPlantId, resetForm} from "./crud.js";
 
 async function init() {
     await loadPlants();
@@ -21,7 +21,7 @@ form.addEventListener("submit", function(event){
         // displayKPIs(plants);
         // form.reset();
         if(editingPlantId !== null){
-        updatePlant(newPlant);
+            updatePlant(newPlant);
         }
         else{
             addPlants(newPlant);
@@ -30,8 +30,16 @@ form.addEventListener("submit", function(event){
         displayPlants(plants);
         form.reset();
     }
-
+    
 })
+
+const cancelBtn = document.querySelector("#cancel-btn");
+if(cancelBtn){
+    cancelBtn.addEventListener("click", function(){
+        resetForm();
+    })
+}
+
 
 const grid = document.querySelector("#plante-grid");
 
