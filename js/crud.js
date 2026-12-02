@@ -26,7 +26,7 @@ export function validateForm(){
     const nameRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,39}$/;
     const quantityRegex = /^\d+$/;
     const priceRegex = /^\d+([.,]\d{1,2})?$/;
-    const urlImageRegex = /^https?:\/\/\S+\$/i;
+    const urlImageRegex = /^https?:\/\/[^\s]+$/;
 
     if(!nameRegex.test(name)){
         document.querySelector("#error-name").textContent = "Nom invalid (2 a 50 lettres).";
@@ -77,4 +77,44 @@ export function deletePlant(id){
     if(index !== -1){
         plants.splice(index, 1);
     }
+}
+
+export let editingPlantId = null;
+
+export function prepareEdit(id){
+    const plant = plants.find(p=> String(p.id)=== String(id));
+    if(!plant)
+        return;
+
+    document.querySelector("#plant-name").value = plant.name;
+    document.querySelector("#plant-category").value = plant.category;
+    document.querySelector("#plant-exposition").value = plant.exposition;
+    document.querySelector("#plant-quantity").value = plant.quantity;
+    document.querySelector("#plant-price").value = plant.price;
+    document.querySelector("#plant-image").value = plant.image !== "https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80" ? plant.image : "";
+
+    editingPlantId = plant.id;
+
+    document.querySelector("#formulaire-title").textContent = "Modifier la plante";
+    document.querySelector("#submit-btn").textContent = "Enregistrer";
+}
+
+export function updatePlant(updateData){
+    const index = plants.findIndex(p=> String(p.id)=== String(editingPlantId));
+
+    if(index !== -1){
+        plants[index] = {
+            ...plants[index],
+            name: updateData.name,
+            category: updateData.category,
+            exposition: updateData.exposition,
+            quantity: updateData.quantity,
+            price: updateData.price,
+            image: updateData.image
+        };
+    }
+
+    editingPlantId = null;
+    document.querySelector("#formulaire-title").textContent = "Ajouter une plante";
+    document.querySelector("#submit-btn").textContent = "Ajouter";
 }

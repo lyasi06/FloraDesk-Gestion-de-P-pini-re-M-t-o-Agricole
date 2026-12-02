@@ -1,6 +1,6 @@
 import {plants, loadPlants} from "./data.js";
 import {displayKPIs, displayPlants } from "./render.js";
-import {validateForm, addPlants, deletePlant} from "./crud.js";
+import {validateForm, addPlants, deletePlant, prepareEdit, updatePlant, editingPlantId} from "./crud.js";
 
 async function init() {
     await loadPlants();
@@ -16,11 +16,21 @@ form.addEventListener("submit", function(event){
     const newPlant = validateForm();
 
     if(newPlant !== null){
-        addPlants(newPlant);
-        displayPlants(plants);
+        // addPlants(newPlant);
+        // displayPlants(plants);
+        // displayKPIs(plants);
+        // form.reset();
+        if(editingPlantId !== null){
+        updatePlant(newPlant);
+        }
+        else{
+            addPlants(newPlant);
+        }
         displayKPIs(plants);
+        displayPlants(plants);
         form.reset();
     }
+
 })
 
 const grid = document.querySelector("#plante-grid");
@@ -38,6 +48,13 @@ grid.addEventListener("click", function(event){
             displayPlants(plants);
             displayKPIs(plants);
         }
+    }
+
+    if(event.target.classList.contains("edit-btn")){
+        const plantId = event.target.getAttribute("data-id");
+        prepareEdit(plantId);
+
+        window.scrollTo({ top: document.body.scrollHeight, behavio: 'smooth'})
     }
 })
 init();
