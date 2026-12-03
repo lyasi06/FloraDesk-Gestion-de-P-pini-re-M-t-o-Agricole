@@ -8,7 +8,7 @@
     <link href="style.css" rel="stylesheet">
 </head>
 <body class="bg-green-50 text-gray-800">
-    <a href="#inventaire" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white p-2 rounded">Aller à l'inventaire</a>
+    <!-- <a href="#inventaire" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 bg-white p-2 rounded">Aller à l'inventaire</a> -->
     <header class="bg-green-800 text-white p-4">
         <div class="max-w-6xl mx-auto flex items-center gap-4">
             <img src="./img/FloraDesk.png" alt="Logo FloraDesk" class="h-24 md:h-32 w-auto">
@@ -45,12 +45,12 @@
                             <select id="city-select" class="border rounded p-2">
                                 <option value="Safi">Safi</option>
                                 <option value="Rabat">Rabat</option>
+                                <option value="Youssoufia">Youssoufia</option>
+                                <option value="Nador">Nador</option>
                                 <option value="Casablanca">Casablanca</option>
                                 <option value="Agadir">Agadir</option>
                                 <option value="Marrakech">Marrakech</option>
                                 <option value="Meknès">Meknès</option>
-                                <option value="Nador">Nador</option>
-                                <option value="Youssoufia">Youssoufia</option>
                             </select>
                         </div>
                         <div class="flex flex-col">
@@ -105,12 +105,17 @@
                 </section>
                 <section id="inventaire">
                     <h2 id="inventaire-title" class="text-xl font-semibold mb-4">Inventaire</h2>
-
+                    <div class="mb-4">
+                    <button id="open-modal-btn" type="button" class="bg-green-700 text-white w-[20%] pr-2 h-10 rounded md:self-end hover:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-400"> ➕Ajouter un plant</button>
+                    </div>
                     <p id="empty-state" class="hidden text-center text-gray-500 bg-white rounded-lg shadow p-8">Aucune plante trouvée</p>
 
                     <div id="plante-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
                     <div id="pagination-controls" class="flex justify-center gap-2 mt-8"></div>
                 </section>
+                <div id="plant-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+                     <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto relative">
+                        <button type="button" id="close-modal-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700 font-bold text-2xl">&times;</button>
                 <section id="formulaire" class="bg-white rounded shadow p-4">
                     <h2 id="formulaire-title" class="text-xl font-semibold mb-4">Ajouter une plante</h2>
                     
@@ -166,6 +171,8 @@
                             </div>
                     </form>
                 </section>
+                </div>
+            </div>
             </main>
             <footer class="bg-green-800 text-green-100 text-center p-4 mt-8">
                 <p>FloraDesk-@2026</p>

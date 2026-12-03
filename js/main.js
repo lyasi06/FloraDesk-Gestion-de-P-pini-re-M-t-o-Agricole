@@ -1,6 +1,7 @@
 import {plants, loadPlants} from "./data.js";
 import {filterDisplay} from "./render.js";
 import {validateForm, addPlants, deletePlant, prepareEdit, updatePlant, editingPlantId, resetForm} from "./crud.js";
+import { loadWeather } from "./weather.js";
 
 async function init() {
     await loadPlants();
@@ -10,6 +11,10 @@ async function init() {
     filterDisplay();
 }
 const form = document.querySelector("#plant-form");
+
+const modal = document.querySelector("#plant-modal");
+const openModalBtn = document.querySelector("#open-modal-btn"); // Bouton d'Ajout l'jdid
+const closeModalBtn = document.querySelector("#close-modal-btn");
 
 form.addEventListener("submit", function(event){
     event.preventDefault();
@@ -31,6 +36,7 @@ form.addEventListener("submit", function(event){
         // displayPlants(plants);
         filterDisplay();
         form.reset();
+        modal.classList.add("hidden");
     }
     
 })
@@ -39,6 +45,7 @@ const cancelBtn = document.querySelector("#cancel-btn");
 if(cancelBtn){
     cancelBtn.addEventListener("click", function(){
         resetForm();
+        modal.classList.add("hidden");
     })
 }
 
@@ -66,7 +73,47 @@ grid.addEventListener("click", function(event){
         const plantId = event.target.getAttribute("data-id");
         prepareEdit(plantId);
 
-        window.scrollTo({ top: document.body.scrollHeight, behavio: 'smooth'})
+        // window.scrollTo({ top: document.body.scrollHeight, behavio: 'smooth'})
+        modal.classList.remove("hidden");
     }
 })
 init();
+
+// meteo
+
+const weatherResult = document.querySelector("#weather-result");
+const weatherLoader = document.querySelector("#weather-loader");
+const weatherError = document.querySelector("#weather-error");
+const citySelect = document.querySelector("#city-select");
+const cityBtn = document.querySelector("#city-btn");
+
+const cityOrder = ["Safi", "Rabat", "Youssoufia", "Nador", "Casablanca", "Agadir", "Marrakech", "Meknès"];
+
+cityBtn.addEventListener("click", async ()=>{
+    const cityName = citySelect.value;
+    const cityIndex = cityOrder.indexOf(cityName);
+
+    weatherLoader.classList.remove("hidden");
+    weatherError.classList.add("hidden");
+    weatherResult.classList.add("hidden");
+
+    try{
+        const weatherArray = await loadWeather();
+        const weather = weatherArray[cityIndex].current;
+
+        document.querySelector("#weather-temp").textContent = weather.temperature_2m + " °C";
+        document.querySelector("#weather-wind").textContent = weather.wind_speed_10m + " km/h";
+        document.querySelector("#weather-rain").textContent = weather.precipitation + "mm";
+        document.querySelector("#weather-advice").textContent = weather.precipitation > 0 ? "Risque de pluie : réduire l'arrosage." : "Forte chaleur : surveiller l'hydratation.";
+
+        weatherResult.classList.remove("hidden");
+    }catch(e){
+        weatherError.textContent = "Erreur meteo: " + e.message;
+        weatherError.classList.remove("hidden");
+    }finally{
+        weatherLoader.classList.add("hidden");
+    }
+})
+
+
+
