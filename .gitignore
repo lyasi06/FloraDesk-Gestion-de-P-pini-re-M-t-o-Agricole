@@ -161,3 +161,4 @@ node_modules/
 .vscade/
 
 /data/
+/data/plants.json
