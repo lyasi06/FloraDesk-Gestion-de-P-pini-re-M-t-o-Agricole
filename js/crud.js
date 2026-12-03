@@ -1,4 +1,4 @@
-import {plants} from "./data.js";
+import {plants, setPlants} from "./data.js";
 function clearErrors(){
 document.querySelector("#error-name").textContent = "";
 document.querySelector("#error-category").textContent = "";
@@ -69,6 +69,7 @@ export function validateForm(){
 }
 export function addPlants(plant){
     plants.push(plant);
+    setPlants(plants);
 }
 
 export function deletePlant(id){
@@ -76,6 +77,7 @@ export function deletePlant(id){
 
     if(index !== -1){
         plants.splice(index, 1);
+        setPlants(plants);
     }
 }
 
@@ -112,6 +114,7 @@ export function updatePlant(updateData){
             price: updateData.price,
             image: updateData.image
         };
+        setPlants(plants);
     }
 
     editingPlantId = null;

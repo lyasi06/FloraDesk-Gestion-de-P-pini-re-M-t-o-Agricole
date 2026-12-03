@@ -2,11 +2,20 @@ export let plants = [];
 
 export function setPlants(newList){
     plants = newList;
+    //local storage
+    localStorage.setItem("floradesk_plants", JSON.stringify(plants));
 }
 
 export async function loadPlants() {
+    const savePlants = localStorage.getItem("floradesk_plants");
+
+    if(savePlants){
+        plants = JSON.parse(savePlants);
+    }
+    else{
     try{
     const response = await fetch("data/plants.json");
+    
     if(!response.ok){
         throw new Error("Fichier introvable :" + response.status);
     }
@@ -20,4 +29,5 @@ export async function loadPlants() {
         emptyState.textContent = "Impossible de charger l'inventaire.";
         emptyState.classList.remove("hidden");
     }
+}
 }
