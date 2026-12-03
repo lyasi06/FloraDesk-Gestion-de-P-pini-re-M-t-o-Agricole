@@ -5,10 +5,20 @@ import { loadWeather } from "./weather.js";
 
 async function init() {
     await loadPlants();
+     const savedWeather = localStorage.getItem("floradesk_last_weather");
+    if (savedWeather) {
+        const weather = JSON.parse(savedWeather);
+        document.querySelector("#weather-temp").textContent = weather.temperature_2m + " °C";
+        document.querySelector("#weather-wind").textContent = weather.wind_speed_10m + " km/h";
+        document.querySelector("#weather-rain").textContent = weather.precipitation + " mm";
+        document.querySelector("#weather-advice").textContent = weather.precipitation > 0 ? "Risque de pluie : réduire l'arrosage." : "Forte chaleur : surveiller l'hydratation.";
+        document.querySelector("#weather-result").classList.remove("hidden");
+    }
     console.log(plants.length);
     // displayPlants(plants);
     // displayKPIs(plants);
     filterDisplay();
+    
 }
 const form = document.querySelector("#plant-form");
 
@@ -115,17 +125,27 @@ const cityBtn = document.querySelector("#city-btn");
 
 const cityOrder = ["Safi", "Rabat", "Youssoufia", "Nador", "Casablanca", "Agadir", "Marrakech", "Meknès"];
 
+//localSotrage
+const savedCity = localStorage.getItem("floradesk_last_city");
+if(savedCity && citySelect){
+    citySelect.value = savedCity;
+}
+
 cityBtn.addEventListener("click", async ()=>{
     const cityName = citySelect.value;
     const cityIndex = cityOrder.indexOf(cityName);
-
+    // Mli t-tla3 l'meteo, sauvagiha f localStorage
+    localStorage.setItem("floradesk_last_city", cityName);
+    
     weatherLoader.classList.remove("hidden");
     weatherError.classList.add("hidden");
     weatherResult.classList.add("hidden");
-
+    
     try{
         const weatherArray = await loadWeather();
         const weather = weatherArray[cityIndex].current;
+        
+        localStorage.setItem("floradesk_last_weather", JSON.stringify(weather));
 
         document.querySelector("#weather-temp").textContent = weather.temperature_2m + " °C";
         document.querySelector("#weather-wind").textContent = weather.wind_speed_10m + " km/h";
