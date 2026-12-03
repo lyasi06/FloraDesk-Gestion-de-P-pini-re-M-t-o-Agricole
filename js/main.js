@@ -57,7 +57,9 @@ form.addEventListener("submit", function(event){
         filterDisplay();
         form.reset();
         
-        if(modal) modal.classList.add("hidden");
+        if(modal){
+            modal.classList.add("hidden");
+        }
     }
     
 })
@@ -66,7 +68,9 @@ const cancelBtn = document.querySelector("#cancel-btn");
 if(cancelBtn){
     cancelBtn.addEventListener("click", function(){
         resetForm();
-        if(modal) modal.classList.add("hidden");
+        if(modal){
+            modal.classList.add("hidden");
+        }
     })
 }
 
