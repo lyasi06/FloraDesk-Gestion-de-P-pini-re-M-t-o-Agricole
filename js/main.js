@@ -12,9 +12,29 @@ async function init() {
 }
 const form = document.querySelector("#plant-form");
 
+
 const modal = document.querySelector("#plant-modal");
-const openModalBtn = document.querySelector("#open-modal-btn"); // Bouton d'Ajout l'jdid
+const openModalBtn = document.querySelector("#open-modal-btn");
 const closeModalBtn = document.querySelector("#close-modal-btn");
+
+if(openModalBtn){
+    openModalBtn.addEventListener("click", function(){
+        resetForm();
+        form.reset();
+        if(modal) modal.classList.remove("hidden");
+    });
+}
+
+
+function closeModal() {
+    if(modal) modal.classList.add("hidden");
+    resetForm();
+    form.reset();
+}
+
+if(closeModalBtn){
+    closeModalBtn.addEventListener("click", closeModal);
+}
 
 form.addEventListener("submit", function(event){
     event.preventDefault();
@@ -36,7 +56,8 @@ form.addEventListener("submit", function(event){
         // displayPlants(plants);
         filterDisplay();
         form.reset();
-        modal.classList.add("hidden");
+        
+        if(modal) modal.classList.add("hidden");
     }
     
 })
@@ -45,7 +66,7 @@ const cancelBtn = document.querySelector("#cancel-btn");
 if(cancelBtn){
     cancelBtn.addEventListener("click", function(){
         resetForm();
-        modal.classList.add("hidden");
+        if(modal) modal.classList.add("hidden");
     })
 }
 
@@ -74,7 +95,8 @@ grid.addEventListener("click", function(event){
         prepareEdit(plantId);
 
         // window.scrollTo({ top: document.body.scrollHeight, behavio: 'smooth'})
-        modal.classList.remove("hidden");
+        
+        if(modal) modal.classList.remove("hidden");
     }
 })
 init();
