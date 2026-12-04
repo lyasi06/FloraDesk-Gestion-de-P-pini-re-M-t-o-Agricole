@@ -15,8 +15,6 @@ async function init() {
         document.querySelector("#weather-result").classList.remove("hidden");
     }
     console.log(plants.length);
-    // displayPlants(plants);
-    // displayKPIs(plants);
     filterDisplay();
     
 }
@@ -52,18 +50,12 @@ form.addEventListener("submit", function(event){
     const newPlant = validateForm();
 
     if(newPlant !== null){
-        // addPlants(newPlant);
-        // displayPlants(plants);
-        // displayKPIs(plants);
-        // form.reset();
         if(editingPlantId !== null){
             updatePlant(newPlant);
         }
         else{
             addPlants(newPlant);
         }
-        // displayKPIs(plants);
-        // displayPlants(plants);
         filterDisplay();
         form.reset();
         
@@ -97,8 +89,6 @@ grid.addEventListener("click", function(event){
 
         if(confirmation){
             deletePlant(plantId);
-            // displayPlants(plants);
-            // displayKPIs(plants);
             filterDisplay();
             
         }
@@ -134,7 +124,6 @@ if(savedCity && citySelect){
 cityBtn.addEventListener("click", async ()=>{
     const cityName = citySelect.value;
     const cityIndex = cityOrder.indexOf(cityName);
-    // Mli t-tla3 l'meteo, sauvagiha f localStorage
     localStorage.setItem("floradesk_last_city", cityName);
     
     weatherLoader.classList.remove("hidden");
@@ -160,6 +149,4 @@ cityBtn.addEventListener("click", async ()=>{
         weatherLoader.classList.add("hidden");
     }
 })
-
-
 
