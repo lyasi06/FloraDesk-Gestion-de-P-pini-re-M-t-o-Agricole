@@ -1,3 +1,4 @@
+// Tableau qui contient toutes les plantes en mémoire.
 export let plants = [];
 
 export function setPlants(newList){
@@ -5,7 +6,7 @@ export function setPlants(newList){
     //local storage
     localStorage.setItem("floradesk_plants", JSON.stringify(plants));
 }
-
+//charge les plantes au démarrage de l'application.
 export async function loadPlants() {
     const savePlants = localStorage.getItem("floradesk_plants");
 
