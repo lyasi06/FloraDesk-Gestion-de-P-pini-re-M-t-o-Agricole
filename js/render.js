@@ -1,5 +1,5 @@
 import { plants } from "./data.js";
-
+//cree le cart des plants
 export function displayPlants(list){
     const grid = document.querySelector("#plante-grid");
     const emptyState = document.querySelector("#empty-state");
