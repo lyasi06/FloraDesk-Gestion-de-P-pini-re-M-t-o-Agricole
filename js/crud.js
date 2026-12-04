@@ -7,11 +7,9 @@ document.querySelector("#error-quantity").textContent = "";
 document.querySelector("#error-price").textContent = "";
 document.querySelector("#error-image").textContent = "";
 
-// for(let i = 0; i < error.length; i++){
-//     errors[i].textContent = "";
-// }
 }
 
+//verification regex du form
 export function validateForm(){
     clearErrors();
     let isValid = true;
@@ -83,6 +81,7 @@ export function deletePlant(id){
 
 export let editingPlantId = null;
 
+// passe le formulaire en mode "modification"
 export function prepareEdit(id){
     const plant = plants.find(p=> String(p.id)=== String(id));
     if(!plant)
