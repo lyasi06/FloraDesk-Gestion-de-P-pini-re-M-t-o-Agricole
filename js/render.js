@@ -124,6 +124,7 @@ export function displayPagination(totalItems, itemsPerPage, currentPage, onPageC
     const container = document.querySelector("#pagination-controls");
     if(!container)
         return;
+    container.className = "flex flex-wrap justify-center items-center gap-1 sm:gap-2 mt-6 px-2 max-w-full";
     container.innerHTML = "";
     const totalePage = Math.ceil(totalItems / itemsPerPage);
 
